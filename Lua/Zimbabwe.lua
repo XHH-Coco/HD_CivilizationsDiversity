@@ -33,7 +33,10 @@ function MutotaLtraitConsumeResource(playerId, unitId)
     local currentHP = unit:GetMaxDamage() - unit:GetDamage();
     unit:ChangeDamage(damage);
 
-    if damage >= currentHP then return; end
+    if damage >= currentHP then
+      Players[playerId]:GetUnits():Destroy(unit);
+      return;
+    end
   end
 
   -- 移除资源 摧毁改良
@@ -158,6 +161,10 @@ local UNIT_GEDEMO_ROZWI_TAG = 'HD_UNIT_GEDEMO_ROZWI';
 local TERRAIN_SNOW_INDEX = GameInfo.Terrains['TERRAIN_SNOW'].Index;
 local TERRAIN_SNOW_HILLS_INDEX = GameInfo.Terrains['TERRAIN_SNOW_HILLS'].Index;
 
+local FEATURE_GEOTHERMAL_FISSURE_INDEX = GameInfo.Features['FEATURE_GEOTHERMAL_FISSURE'].Index;
+local FEATURE_VOLCANIC_SOIL_INDEX = GameInfo.Features['FEATURE_VOLCANIC_SOIL'].Index;
+local FEATURE_OASIS_INDEX = GameInfo.Features['FEATURE_OASIS'].Index;
+
 local RESOURCE_P0K_PENGUINS_INFO = GameInfo.Resources['RESOURCE_P0K_PENGUINS'];
 
 local validResourceList = {};
@@ -198,16 +205,25 @@ function RozwiGeneratePastureCampResource(playerId, unitX, unitY)
     for _, plot in ipairs(neighborPlots) do
       if plot:GetImprovementType() == -1
         and plot:GetDistrictType() == -1
+        and plot:GetResourceType() == -1
         and not plot:IsWater()
         and not plot:IsNaturalWonder()
         and not plot:IsMountain()
       then
-        local terrainId = plot:GetTerrainType();
-        if RESOURCE_P0K_PENGUINS_INFO or (terrainId ~= TERRAIN_SNOW_INDEX and terrainId ~= TERRAIN_SNOW_HILLS_INDEX) then
-          table.insert(validPlots, plot);
-        end        
+        local featureId = plot:GetFeatureType();
+        if featureId ~= FEATURE_GEOTHERMAL_FISSURE_INDEX
+          and featureId ~= FEATURE_VOLCANIC_SOIL_INDEX
+          and featureId ~= FEATURE_OASIS_INDEX
+        then
+          local terrainId = plot:GetTerrainType();
+          if RESOURCE_P0K_PENGUINS_INFO or (terrainId ~= TERRAIN_SNOW_INDEX and terrainId ~= TERRAIN_SNOW_HILLS_INDEX) then
+            table.insert(validPlots, plot);
+          end
+        end   
       end
     end
+
+    -- print("猎象人 validPlots", #validPlots);
 
     if #validPlots > 0 then
       -- 随机选取单元格
@@ -215,8 +231,12 @@ function RozwiGeneratePastureCampResource(playerId, unitX, unitY)
       local targetPlot = validPlots[randomIndex];
       local terrainId = targetPlot:GetTerrainType();
 
+      -- print("猎象人 Terrain", targetPlot:GetTerrainType())
+      -- print("猎象人 Feature", targetPlot:GetFeatureType())
+      -- print("猎象人 Resource", targetPlot:GetResourceType())
+
       local targetResourceId = -1;
-      if targetPlot == TERRAIN_SNOW_INDEX or targetPlot == TERRAIN_SNOW_HILLS_INDEX then
+      if terrainId == TERRAIN_SNOW_INDEX or terrainId == TERRAIN_SNOW_HILLS_INDEX then
         if RESOURCE_P0K_PENGUINS_INFO then
           targetResourceId = RESOURCE_P0K_PENGUINS_INFO.Index;
         end
