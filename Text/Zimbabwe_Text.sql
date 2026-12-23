@@ -29,3 +29,36 @@ insert or replace into LocalizedText (Language, Tag, Text) values
 	("zh_Hans_CN", "LOC_ABILITY_HD_ZIMBABWE_PATHFINDER_FOUND_CITY_DISABLED", 				"[COLOR:Red]该单元格无法建立城市。[ENDCOLOR]"),
 	("zh_Hans_CN", "LOC_ABILITY_HD_ZIMBABWE_PATHFINDER_GENERATE_RESOURCE_VIEWTEXT", "配备的 {1_Icon} {2_ResouceName}被放养在{3_City}附近"),
 	("zh_Hans_CN", "LOC_ABILITY_HD_ZIMBABWE_PATHFINDER_LOST_RESOURCE_VIEWTEXT", 		"[COLOR:Red]配备的 {1_Icon} {2_ResouceName}走失了……[ENDCOLOR]");
+
+-- English
+insert or replace into LocalizedText (Language, Tag, Text) values
+	("en_US", "LOC_TRAIT_CIVILIZATION_GEDEMO_ZIMBABWE_CIV_TRAIT_NAME", 				"Land of Gold and Ivory"),
+	("en_US", "LOC_TRAIT_CIVILIZATION_GEDEMO_ZIMBABWE_CIV_TRAIT_DESCRIPTION", 	"Commercial Hubs and Industrial Zones provide +1 [ICON_CULTURE] Culture to adjacent Luxury resources. +1 [ICON_TRADEROUTE] Trade Route capacity for each type of Transit resource you own. Your [ICON_TRADEROUTE] Trade Routes provide +1 [ICON_CULTURE] Culture for each type of Beast resource you own, and +6 [ICON_GOLD] Gold for each type of Minting resource you own."),
+
+	("en_US", "LOC_TRAIT_LEADER_GEDEMO_MUTOTA_LTRAIT_NAME", 										"Rise of Mutapa"),
+	("en_US", "LOC_TRAIT_LEADER_GEDEMO_MUTOTA_LTRAIT_DESCRIPTION", 						"Military and civilian units may consume the resource on their tile to restore 1 [ICON_MOVEMENT] Movement and gain an additional bonus based on the resource's uses."),
+	("en_US", "LOC_ABILITY_HD_LTRAIT_UNITS_DESCRIPTION", 											"May consume the resource on this unit's tile to restore 1 [ICON_MOVEMENT] Movement and gain an additional bonus based on the resource's uses."),
+	("en_US", "LOC_ABILITY_HD_LTRAIT_UNITS_TOOLTIP", 													"Consume {1_Icon} {2_ResouceName}[NEWLINE][NEWLINE][ICON_BULLET]Restore 1 [ICON_MOVEMENT] Movement.{3_ExtraEffect}"),
+	("en_US", "LOC_ABILITY_HD_LTRAIT_UNITS_EXTRAEFFECTS", 											"{1_Class}: {2_ExtraEffect}"),
+	("en_US", "LOC_ABILITY_HD_LTRAIT_UNITS_WARNING", 													"[COLOR:Red]Plundering resources from claimed lands may provoke reprisals from the locals...[ENDCOLOR]"),
+
+	("en_US", "LOC_IMPROVEMENT_GEDEMO_DZIMBABWE_NAME", 												"Dzimbabwe"),
+	("en_US", "LOC_IMPROVEMENT_GEDEMO_DZIMBABWE_DESCRIPTION", 									"+1 [ICON_PRODUCTION] Production, +1 [ICON_Culture] Culture, and +1 [ICON_Housing] Housing. +3 [ICON_GOLD] Gold for each type of Transit resource you own, +1 [ICON_PRODUCTION] Production for each type of Construction resource you own, +1 [ICON_Culture] Culture for each type of Art resource you own, and +1 [ICON_FAITH] Faith for each type of Celebration resource you own. Additional +3 [ICON_Housing] Housing if adjacent to fresh water.[NEWLINE]One per city."),
+
+	("en_US", "LOC_UNIT_GEDEMO_ROZWI_NAME", 																		"Elephant Hunter"),
+	("en_US", "LOC_UNIT_GEDEMO_ROZWI_DESCRIPTION", 														"Zimbabwean unique Ancient era unit that replaces the Spearman. Available from the start of the game. Weaker than the Spearman, but cheaper to train. Can move after attacking. +7 [ICON_STRENGTH] Combat Strength when fighting [ICON_Barbarian] Barbarians. Ignores [ICON_MOVEMENT] Movement penalties for Hills, Woods, and Rainforest. Can see through Woods and Rainforest. Has a chance to bring back a Pasture or Camp resource after exploring a Tribal Village or clearing a [ICON_Barbarian] Barbarian Outpost."),
+	("en_US", "LOC_ABILITY_HD_ROZWI_DESCRIPTION", 															"Can move after attacking. +7 [ICON_STRENGTH] Combat Strength when fighting [ICON_Barbarian] Barbarians. Ignores [ICON_MOVEMENT] Movement penalties for Hills, Woods, and Rainforest. Can see through Woods and Rainforest."),
+	("en_US", "LOC_ABILITY_HD_ROZWI_PROPERTY_DESCRIPTION", 										"Has a chance to bring back a Pasture or Camp resource after exploring a Tribal Village or clearing a [ICON_Barbarian] Barbarian Outpost."),
+	("en_US", "LOC_ABILITY_HD_ROZWI_VIEWTEXT", 																"A herd of {1_Icon} {2_ResouceName} has been driven to the outskirts of {3_City}"),
+
+	("en_US", "LOC_UNIT_ZIMBABWE_PATHFINDER_NAME", 														"Zimbabwean Pathfinder"),
+	("en_US", "LOC_UNIT_ZIMBABWE_PATHFINDER_DESCRIPTION", 											"Zimbabwean unique civilian unit. Has 1 [ICON_CHARGES] build charge, which can be used to construct a Dzimbabwe or to found a city. Must be equipped with a Pasture resource before it can move. The equipped resource is returned once all [ICON_CHARGES] build charges are used. When it founds a city, an additional copy of the equipped resource appears on a suitable nearby tile. If the city is founded on or adjacent to a Luxury resource, this unit gains +1 [ICON_CHARGES] build charge."),
+	("en_US", "LOC_ABILITY_HD_ZIMBABWE_PATHFINDER_MOVEMENT_DESCRIPTION", 			"+2 [ICON_MOVEMENT] Movement while equipped with a resource."),
+	("en_US", "LOC_ABILITY_HD_ZIMBABWE_PATHFINDER_CHARGE_DESCRIPTION", 				"+1 [ICON_CHARGES] build charge from founding a city on or adjacent to a Luxury resource."),
+	("en_US", "LOC_ABILITY_HD_ZIMBABWE_PATHFINDER_EQUIP_RESOURCE_TOOLTIP", 		"Equip Resource"),
+	("en_US", "LOC_ABILITY_HD_ZIMBABWE_PATHFINDER_EQUIP_RESOURCE_DISABLED", 		"[COLOR:Red]No resources available, or not enough of them.[ENDCOLOR]"),
+	("en_US", "LOC_ABILITY_HD_ZIMBABWE_PATHFINDER_SELECT_RESOURCE_DISABLED", 	"[COLOR:Red]Not enough resources. Requires at least {1_Amount} {2_Icon} {3_ResouceName}.[ENDCOLOR]"),
+	("en_US", "LOC_ABILITY_HD_ZIMBABWE_PATHFINDER_FOUND_CITY_TOOLTIP", 				"Found City"),
+	("en_US", "LOC_ABILITY_HD_ZIMBABWE_PATHFINDER_FOUND_CITY_DISABLED", 				"[COLOR:Red]A city cannot be founded on this tile.[ENDCOLOR]"),
+	("en_US", "LOC_ABILITY_HD_ZIMBABWE_PATHFINDER_GENERATE_RESOURCE_VIEWTEXT", "The equipped {1_Icon} {2_ResouceName} now graze near {3_City}"),
+	("en_US", "LOC_ABILITY_HD_ZIMBABWE_PATHFINDER_LOST_RESOURCE_VIEWTEXT", 		"[COLOR:Red]The equipped {1_Icon} {2_ResouceName} wandered off...[ENDCOLOR]");
